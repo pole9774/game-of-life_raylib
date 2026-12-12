@@ -1,0 +1,13 @@
+To run the project in VSCode:
+- Create an empty folder named "build" in the root of the project
+- Press F5 to run
+
+
+Rules:
+    1. Any live cell with fewer than 2 live neighbors dies
+    2. Any live cell with 2 or 3 neighbors lives on to the next gen
+    3. Any live cell with 3+ live neighbors dies
+    4. Any dead cell with exactly 3 live neighbors becomes a live cell
+
+->  If a cell is alive, it dies when it has fewer than 2 or more than 3 neighbors, else it stays alive
+    If a cell is dead, it comes alive if it has exactly 3 neighbors, else it stays dead
