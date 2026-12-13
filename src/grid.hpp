@@ -13,7 +13,6 @@ class Grid
         int GetColumns();
         void FillRandom();
         void Clear();
-        void ToggleCell(int row, int column);
     
     private:
         int rows;

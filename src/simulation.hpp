@@ -7,7 +7,6 @@ class Simulation
     public:
         Simulation(int width, int height, int cellSize);
         void Draw();
-        void SetCellValue(int row, int column, int value);
         int CountLiveNeighbors(int row, int column);
         bool IsRunning();
         void Update();
@@ -15,7 +14,8 @@ class Simulation
         void Stop();
         void ClearGrid();
         void CreateRandomState();
-        void ToggleCell(int row, int column);
+        void ToggleCellAlive(int row, int column);
+        void ToggleCellDead(int row, int column);
 
     private:
         Grid grid;

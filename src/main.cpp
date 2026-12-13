@@ -2,27 +2,50 @@
 #include "simulation.hpp"
 #include "config.h"
 
+double lastUpdateTime = 0;
+
+bool UpdateTriggered(double interval)
+{
+    double currentTime = GetTime();
+
+    if (currentTime - lastUpdateTime >= interval)
+    {
+        lastUpdateTime = currentTime;
+        return true;
+    }
+
+    return false;
+}
+
 int main() 
 {
-    int FPS = 12;
+    int simFps = 12;
 
-    InitWindow(Config::WINDOW_WIDTH, Config::WINDOW_HEIGHT + 36, "Game of Life");
-    SetTargetFPS(FPS);
+    InitWindow(Config::windowWidth, Config::windowHeight + 36, "Game of Life");
+    SetTargetFPS(Config::fps);
 
-    Simulation simulation(Config::WINDOW_WIDTH, Config::WINDOW_HEIGHT, Config::CELL_SIZE);
+    Simulation simulation(Config::windowWidth, Config::windowHeight, Config::cellSize);
 
     while (WindowShouldClose() == false)
     {
         if (IsMouseButtonDown(MOUSE_BUTTON_LEFT))
         {
             Vector2 mousePosition = GetMousePosition();
-            int row = mousePosition.y / Config::CELL_SIZE;
-            int column = mousePosition.x / Config::CELL_SIZE;
-            simulation.ToggleCell(row, column);
+            int row = mousePosition.y / Config::cellSize;
+            int column = mousePosition.x / Config::cellSize;
+            simulation.ToggleCellAlive(row, column);
+        }
+        else if (IsMouseButtonDown(MOUSE_BUTTON_RIGHT))
+        {
+            Vector2 mousePosition = GetMousePosition();
+            int row = mousePosition.y / Config::cellSize;
+            int column = mousePosition.x / Config::cellSize;
+            simulation.ToggleCellDead(row, column);
         }
         else if (IsKeyPressed(KEY_ENTER))
         {
             simulation.Start();
+            lastUpdateTime = GetTime();
             SetWindowTitle("Game of Life is running...");
         }
         else if (IsKeyPressed(KEY_SPACE))
@@ -32,19 +55,17 @@ int main()
         }
         else if (IsKeyPressed(KEY_UP))
         {
-            if (FPS < 59)
+            if (simFps < 59)
             {
-                FPS += 2;
-                SetTargetFPS(FPS);
+                simFps += 2;
             }
             
         }
         else if (IsKeyPressed(KEY_DOWN))
         {
-            if (FPS > 5)
+            if (simFps > 3)
             {
-                FPS -= 2;
-                SetTargetFPS(FPS);
+                simFps -= 2;
             }
         }
         else if (IsKeyPressed(KEY_R))
@@ -56,15 +77,18 @@ int main()
             simulation.ClearGrid();
         }
 
-        simulation.Update();
+        if (UpdateTriggered(1.0 / simFps))
+        {
+            simulation.Update();
+        }
 
         BeginDrawing();
-        ClearBackground(Config::GREY);
+        ClearBackground(Config::grey);
 
         simulation.Draw();
 
-        const char* infoText = TextFormat("FPS: %d  |  start simulation: ENTER   pause: SPACE   up fps: UP   lower fps: DOWN   fill random: R   clear: C   toggle cell = MOUSE LEFT", FPS);
-        DrawText(infoText, 15, Config::WINDOW_HEIGHT + 10, 18, WHITE);
+        const char* infoText = TextFormat("%d gens/s   |   start simulation: ENTER   pause: SPACE   up fps: UP   lower fps: DOWN   fill random: R   clear: C   toggle cell: MOUSE L/R", simFps);
+        DrawText(infoText, 15, Config::windowHeight + 10, 18, WHITE);
 
         EndDrawing();
     }

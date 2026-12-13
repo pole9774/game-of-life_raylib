@@ -12,11 +12,6 @@ void Simulation::Draw()
     grid.Draw();
 }
 
-void Simulation::SetCellValue(int row, int column, int value)
-{
-    grid.SetValue(row, column, value);
-}
-
 int Simulation::CountLiveNeighbors(int row, int column)
 {
     int liveNeighbors = 0;
@@ -74,11 +69,19 @@ void Simulation::CreateRandomState()
     }
 }
 
-void Simulation::ToggleCell(int row, int column)
+void Simulation::ToggleCellAlive(int row, int column)
 {
     if (!IsRunning())
     {
-        grid.ToggleCell(row, column);
+        grid.SetValue(row, column, 1);
+    }
+}
+
+void Simulation::ToggleCellDead(int row, int column)
+{
+    if (!IsRunning())
+    {
+        grid.SetValue(row, column, 0);
     }
 }
 
